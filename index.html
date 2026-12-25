@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalized Learning Ai</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark accent-violet">
+  <div id="backdrop" class="backdrop hidden"></div>
+
+  <aside id="navDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 data-i18n="menuTitle">القائمة</h2>
+      <button id="closeDrawerBtn" type="button" class="btn-icon" aria-label="إغلاق">✕</button>
+    </div>
+
+    <button id="openSettingsPanelBtn" type="button" class="drawer-item">
+      <span class="gear-icon" aria-hidden="true">⚙</span>
+      <span data-i18n="settingsNav">الإعدادات</span>
+      <span class="chev">›</span>
+    </button>
+
+    <button id="openAboutModalBtn" type="button" class="drawer-item about-trigger">
+      <span class="info-bang" aria-hidden="true">!</span>
+      <span data-i18n="aboutNav">حول الموقع</span>
+      <span class="chev">›</span>
+    </button>
+
+    <div class="drawer-section about-box">
+      <h3 data-i18n="aboutTitle">حول الموقع</h3>
+      <p><strong>Personalized Learning Ai</strong></p>
+      <p data-i18n="slogan">تعلّم أذكى بقياس الفجوة وبناء التقدم خطوة بخطوة.</p>
+      <p class="version-tag">v3.7 Local • Offline</p>
+    </div>
+  </aside>
+
+  <section id="aboutModal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutHeading">
+    <div class="modal-card glass about-modal-card">
+      <div class="drawer-head">
+        <div class="about-head-title">
+          <span class="info-bang pulse-bang" aria-hidden="true">!</span>
+          <h2 id="aboutHeading" data-i18n="aboutPageTitle">حول الموقع — كيف يعمل؟</h2>
+        </div>
+        <button id="closeAboutBtn" type="button" class="btn-icon" aria-label="إغلاق">✕</button>
+      </div>
+
+      <p class="muted about-lead" data-i18n="aboutLead">
+        مساعد دراسي محلي يحوّل درجاتك من 50 إلى خطة أسبوعية مرتبة حسب الأولوية بدون إنترنت.
+      </p>
+
+      <div class="edu-flow" aria-hidden="true">
+        <div class="edu-step">
+          <svg class="edu-svg" viewBox="0 0 80 64" fill="none">
+            <rect x="12" y="10" width="56" height="44" rx="10" stroke="var(--gold)" stroke-width="2.5" fill="rgba(255,255,255,0.08)"/>
+            <line class="edu-line" x1="22" y1="26" x2="54" y2="26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <line class="edu-line d2" x1="22" y1="38" x2="44" y2="38" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <strong data-i18n="step1Title">1. إدخال من 50</strong>
+          <span data-i18n="step1Desc">تسجيل المواد وحساب النسبة والفجوة.</span>
+        </div>
+
+        <div class="edu-step">
+          <svg class="edu-svg" viewBox="0 0 80 64" fill="none">
+            <circle cx="40" cy="32" r="20" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
+            <circle class="edu-ring" cx="40" cy="32" r="20" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="42"/>
+            <path d="M32 33 L38 39 L50 26" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong data-i18n="step2Title">2. ترتيب ذكي</strong>
+          <span data-i18n="step2Desc">الأضعف يتصدر الجدول تلقائيًا.</span>
+        </div>
+
+        <div class="edu-step">
+          <svg class="edu-svg" viewBox="0 0 80 64" fill="none">
+            <rect x="16" y="38" width="12" height="18" rx="3" fill="#ef4444" class="bar-anim"/>
+            <rect x="34" y="26" width="12" height="30" rx="3" fill="#f59e0b" class="bar-anim d2"/>
+            <rect x="52" y="14" width="12" height="42" rx="3" fill="#10b981" class="bar-anim d3"/>
+          </svg>
+          <strong data-i18n="step3Title">3. ساعات وتصدير</strong>
+          <span data-i18n="step3Desc">تحديد الأيام وحفظ PNG أو PDF.</span>
+        </div>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <span class="hl-dot"></span>
+          <span data-i18n="hlLocal">يعمل بالكامل أوفلاين ويحفظ بياناتك محليًا.</span>
+        </div>
+        <div class="highlight-item">
+          <span class="hl-dot"></span>
+          <span data-i18n="hlBilingual">دعم كامل للعربية والإنجليزية مع أوضاع وألوان متعددة.</span>
+        </div>
+      </div>
+
+      <button id="aboutDoneBtn" type="button" class="full-btn" data-i18n="aboutCloseBtn">فهمت، ارجع للخطة</button>
+    </div>
+  </section>
+
+  <section id="settingsPanel" class="settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal-card glass">
+      <div class="drawer-head">
+        <h2 id="settingsHeading" data-i18n="settingsTitle">الإعدادات</h2>
+        <button id="closeSettingsBtn" type="button" class="btn-icon" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <h3 data-i18n="appearanceTitle">المظهر والتخصيص</h3>
+
+        <div class="setting-row">
+          <span data-i18n="themeLabel">الوضع</span>
+          <button id="themeToggleBtn" type="button" class="btn-chip">داكن</button>
+        </div>
+
+        <div class="setting-block">
+          <span data-i18n="accentLabel">لون الواجهة</span>
+          <div class="chip-group">
+            <button type="button" class="btn-chip accent-btn" data-accent="blue">أزرق</button>
+            <button type="button" class="btn-chip accent-btn" data-accent="violet">بنفسجي</button>
+            <button type="button" class="btn-chip accent-btn" data-accent="green">أخضر</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <span data-i18n="langLabel">لغة الموقع</span>
+          <div class="chip-group">
+            <button type="button" class="btn-chip lang-btn" data-lang="ar">العربية</button>
+            <button type="button" class="btn-chip lang-btn" data-lang="en">English</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3 data-i18n="studySettingsTitle">إعدادات الدراسة</h3>
+        <label class="field">
+          <span data-i18n="yearLabel">السنة الدراسية</span>
+          <input id="settingsYear" type="text" placeholder="مثال: الأول الثانوي العام">
+        </label>
+        <label class="field">
+          <span data-i18n="termLabel">الفصل الدراسي</span>
+          <select id="settingsTerm">
+            <option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option>
+            <option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option>
+          </select>
+        </label>
+        <button id="saveSettingsBtn" type="button" class="full-btn" data-i18n="saveBtn">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="startupModal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card glass">
+      <h2 id="modalHeading" data-i18n="modalTitle">إعداد السنة والفصل الدراسي</h2>
+      <p class="muted" data-i18n="modalSub">أدخل بياناتك الدراسية لتُضاف تلقائيًا إلى الإعدادات والتقرير.</p>
+
+      <label class="field">
+        <span data-i18n="yearLabel">السنة الدراسية</span>
+        <input id="modalYear" type="text" placeholder="مثال: الأول الثانوي العام">
+      </label>
+
+      <label class="field">
+        <span data-i18n="termLabel">الفصل الدراسي</span>
+        <select id="modalTerm">
+          <option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option>
+          <option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option>
+        </select>
+      </label>
+
+      <button id="modalStartBtn" type="button" class="full-btn" data-i18n="startBtn">بدء الاستخدام</button>
+    </div>
+  </section>
+
+  <div class="page-stage">
+    <div class="ambient-deco ambient-left ambient-top no-print" aria-hidden="true">
+      <svg class="flask-svg" viewBox="0 0 120 180" fill="none">
+        <path class="pour-stream" d="M22 14 C36 32, 54 52, 62 72" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <rect x="10" y="6" width="22" height="10" rx="3" fill="rgba(255,255,255,0.35)" transform="rotate(-28 21 11)"/>
+        <path d="M48 64 H72 L96 144 C99 154, 92 164, 82 164 H38 C28 164, 21 154, 24 144 Z" stroke="rgba(255,255,255,0.65)" stroke-width="3" fill="rgba(255,255,255,0.06)"/>
+        <clipPath id="flaskClip">
+          <path d="M49 68 H71 L93 143 C95 151, 90 161, 82 161 H38 C30 161, 25 151, 27 143 Z"/>
+        </clipPath>
+        <g clip-path="url(#flaskClip)">
+          <rect class="liquid-fill" x="15" y="106" width="90" height="65" fill="url(#liqGrad)"/>
+          <circle class="bubble b1" cx="46" cy="146" r="4" fill="rgba(255,255,255,0.65)"/>
+          <circle class="bubble b2" cx="64" cy="152" r="5" fill="rgba(255,255,255,0.55)"/>
+          <circle class="bubble b3" cx="75" cy="138" r="3" fill="rgba(255,255,255,0.7)"/>
+        </g>
+        <defs>
+          <linearGradient id="liqGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="ambient-deco ambient-right ambient-top no-print" aria-hidden="true">
+      <svg class="book-svg" viewBox="0 0 140 120" fill="none">
+        <path d="M70 28 C52 18, 28 20, 14 28 V96 C28 88, 52 86, 70 96 Z" fill="rgba(255,255,255,0.12)" stroke="var(--gold)" stroke-width="2.5"/>
+        <path d="M70 28 C88 18, 112 20, 126 28 V96 C112 88, 88 86, 70 96 Z" fill="rgba(255,255,255,0.12)" stroke="var(--gold)" stroke-width="2.5"/>
+        <path class="book-page" d="M70 28 C86 20, 106 22, 122 30 L114 88 C98 81, 82 83, 70 96 Z" fill="rgba(245,183,0,0.22)" stroke="#fde68a" stroke-width="1.8"/>
+        <line x1="70" y1="28" x2="70" y2="96" stroke="var(--gold)" stroke-width="2.5"/>
+        <circle class="spark s1" cx="34" cy="14" r="3" fill="#fde68a"/>
+        <circle class="spark s2" cx="106" cy="12" r="3.5" fill="#38bdf8"/>
+      </svg>
+    </div>
+
+    <div class="ambient-deco ambient-left ambient-bottom no-print" aria-hidden="true">
+      <svg class="einstein-svg" viewBox="0 0 130 140" fill="none">
+        <path class="einstein-hair" d="M24 58 C10 42, 14 22, 32 24 C34 10, 56 8, 65 20 C76 8, 98 10, 100 24 C118 22, 122 42, 108 58" stroke="rgba(248,250,252,0.75)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="65" cy="64" r="30" fill="rgba(15,23,42,0.55)" stroke="var(--gold)" stroke-width="2.5"/>
+        <circle cx="54" cy="59" r="3.2" fill="#f8fafc"/>
+        <circle cx="76" cy="59" r="3.2" fill="#f8fafc"/>
+        <path class="einstein-stache" d="M47 74 Q56 69 65 73 Q74 69 83 74" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M56 83 Q65 88 74 83" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M34 124 C38 102, 50 94, 65 94 C80 94, 92 102, 96 124" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+
+    <div class="ambient-deco ambient-right ambient-bottom no-print" aria-hidden="true">
+      <svg class="laptop-svg" viewBox="0 0 156 120" fill="none">
+        <rect x="24" y="14" width="108" height="72" rx="8" fill="rgba(15,23,42,0.68)" stroke="var(--gold)" stroke-width="2.5"/>
+        <rect x="31" y="21" width="94" height="58" rx="4" fill="rgba(2,6,23,0.55)"/>
+        <g class="moe-draw" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M78 29 L98 37 L78 45 L58 37 Z"/>
+          <path d="M65 42 V52 C65 56, 91 56, 91 52 V42"/>
+          <path d="M56 64 C66 59, 73 61, 78 66 C83 61, 90 59, 100 64"/>
+          <circle cx="78" cy="37" r="2.2" fill="#38bdf8" stroke="none"/>
+        </g>
+        <path d="M10 92 H146 L136 104 H20 Z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <header class="header">
+      <div class="hero-box">
+        <div class="hero-top">
+          <button id="openDrawerBtn" type="button" class="hamburger-btn" aria-label="فتح القائمة">
+            <span></span><span></span><span></span>
+          </button>
+          <div id="studyBadge" class="study-badge">—</div>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-brand">
+            <div class="bot-stage">
+              <div class="bot-avatar" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                  <line x1="40" y1="6" x2="40" y2="18" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle class="bot-antenna" cx="40" cy="6" r="5" fill="#fde68a"/>
+                  <rect x="14" y="18" width="52" height="44" rx="16" fill="rgba(15,23,42,0.75)" stroke="var(--gold)" stroke-width="3"/>
+                  <circle class="bot-eye" cx="30" cy="39" r="5.5" fill="#38bdf8"/>
+                  <circle class="bot-eye" cx="50" cy="39" r="5.5" fill="#38bdf8"/>
+                  <path d="M29 51 Q40 58 51 51" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div id="botQuote" class="bot-quote no-print" aria-live="polite">
+                <span class="bot-dot"></span>
+                <span id="botQuoteText">جاهز نحلل درجتك ونبني خطتك؟</span>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="welcome-title" data-i18n="welcomeTitle">Personalized Learning Ai</h1>
+              <p class="welcome-sub tagline-pill" data-i18n="welcomeSub">تعليمك بيفرق… لما تعرف فين تبدأ.</p>
+            </div>
+          </div>
+
+          <div class="overall-pill">
+            <span data-i18n="overallLabel">المستوى العام</span>
+            <strong id="overallLevel">—</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel glass">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="scoresTitle">درجات المواد (من 50)</h2>
+            <p class="muted" data-i18n="scoresSub">اكتب اسم كل مادة ودرجتها من 50، ثم احسب المستوى.</p>
+          </div>
+          <div class="row no-print">
+            <button id="addSubjectRowBtn" type="button" class="btn-chip" data-i18n="addSubjectBtn">+ إضافة مادة</button>
+            <button id="calculateBtn" type="button" data-i18n="calcBtn">حساب المستوى وتوليد الجدول</button>
+          </div>
+        </div>
+
+        <div id="subjectsGrid" class="subjects-grid"></div>
+
+        <div class="stats-bar">
+          <div class="stat-box">
+            <span data-i18n="statTotal">المجموع الكلي</span>
+            <strong id="statTotal">0 / 0</strong>
+          </div>
+          <div class="stat-box">
+            <span data-i18n="statAvg">النسبة المئوية</span>
+            <strong id="statAvg">0.0%</strong>
+          </div>
+          <div class="stat-box">
+            <span data-i18n="statWeak">أقل مادة</span>
+            <strong id="statWeak">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="scheduleTitle">الجدول المناسب لمستواك</h2>
+            <p id="scheduleLevelNote" class="muted" data-i18n="scheduleSub">خط تقدم متحرك لكل مادة + ساعات المذاكرة الأسبوعية حسب الدرجة.</p>
+          </div>
+          <div class="row no-print">
+            <button id="savePngBtn" type="button" data-i18n="savePngBtn">حفظ الجدول كصورة</button>
+            <button id="printPdfBtn" type="button" class="btn-muted" data-i18n="printPdfBtn">حفظ / طباعة PDF</button>
+          </div>
+        </div>
+
+        <div id="scheduleCard" class="schedule-card">
+          <div class="schedule-meta">
+            <strong id="scheduleTitleText">—</strong>
+            <span id="scheduleMetaText">—</span>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thSubject">المادة</th>
+                  <th data-i18n="thProgress">مؤشر الدرجة</th>
+                  <th data-i18n="thScore">الدرجة</th>
+                  <th data-i18n="thHours">ساعات المذاكرة</th>
+                  <th data-i18n="thDays">أيام التركيز</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
